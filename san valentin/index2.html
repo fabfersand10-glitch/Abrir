@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* 🌲 FONDO FORESTAL */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      radial-gradient(1000px 500px at 50% 10%, rgba(255,255,255,.35), transparent 60%),
+      linear-gradient(180deg, #2f5d50 0%, #1f4d3a 35%, #1b3a2f 65%, #13281f 100%);
+    overflow:hidden;
+}
+
+/* Árboles (siluetas) */
+body::before{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:45%;
+    background:
+      repeating-linear-gradient(
+        to right,
+        #0f241c 0 40px,
+        #133025 40px 80px
+      );
+    opacity:.6;
+}
+
+/* Lago */
+body::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:25%;
+    background:linear-gradient(
+      180deg,
+      rgba(40,90,100,.6),
+      rgba(20,60,70,.9)
+    );
+    filter:blur(1px);
+}
+
+/* CONTENEDOR */
+.screen{
+    width:100%;
+    max-width:420px;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+/* TARJETA */
+.card{
+    width:90%;
+    background:linear-gradient(180deg,#f7fff9,#e6f3ea);
+    padding:30px 22px;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:
+      0 25px 50px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.7);
+    animation:fadeIn .45s ease;
+    border:1px solid rgba(30,90,60,.25);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    color:#2f6b4f;
+    font-size:24px;
+    margin-bottom:26px;
+}
+
+/* BOTONES */
+.buttons{
+    position:relative;
+    height:150px;
+}
+
+button{
+    padding:16px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    position:absolute;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+#si{
+    left:10%;
+    color:#fff;
+    background:linear-gradient(180deg,#6bbf8e,#3f8f65);
+}
+
+#si:active{transform:scale(.97);}
+
+#no{
+    right:10%;
+    color:#fff;
+    background:linear-gradient(180deg,#a24c3a,#7d3327);
+    transition:.25s;
+}
+
+/* EFECTO NO */
+.shake{animation:shake .25s;}
+@keyframes shake{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-6px,0);}
+    50%{transform:translate(6px,0);}
+    75%{transform:translate(-4px,0);}
+    100%{transform:translate(0,0);}
+}
+
+.hidden{display:none;}
+
+.final{
+    font-size:22px;
+    color:#2f6b4f;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen">
+  <div class="card" id="card">
+    <h1>¿Quieres ser mi San Valentín? 🌿💖</h1>
+    <div class="buttons">
+      <button id="si">Sí 💕</button>
+      <button id="no">No 💔</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="final">
+    <div class="final">
+      🌲 Sabía que dirías que sí 🌲<br><br>
+      Feliz San Valentín 🥰
+    </div>
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const siBtn=document.getElementById("si");
+const card=document.getElementById("card");
+const final=document.getElementById("final");
+const musica=document.getElementById("musica");
+
+let musicaIniciada=false;
+
+function efectoNo(){
+  noBtn.classList.add("shake");
+  setTimeout(()=>noBtn.classList.remove("shake"),200);
+
+  const x=Math.random()*180-90;
+  const y=Math.random()*70-35;
+  noBtn.style.transform=`translate(${x}px,${y}px) scale(0.9)`;
+  noBtn.style.opacity=0.7;
+
+  setTimeout(()=>noBtn.style.opacity=1,150);
+}
+
+noBtn.addEventListener("touchstart",efectoNo);
+noBtn.addEventListener("click",efectoNo);
+
+siBtn.addEventListener("click",()=>{
+  card.classList.add("hidden");
+  final.classList.remove("hidden");
+});
+
+document.body.addEventListener("touchstart",()=>{
+  if(!musicaIniciada){
+    musica.play();
+    musicaIniciada=true;
+  }
+});
+</script>
+
+</body>
+</html>
